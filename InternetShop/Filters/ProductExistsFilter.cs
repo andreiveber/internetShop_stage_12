@@ -1,16 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using InternetShop.Services;
+using InternetShop.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace InternetShop.Filters
 {
     public class ProductExistsFilter : IActionFilter
     {
-        private readonly ProductService _productService;
+        private readonly ApplicationDbContext _context;
 
-        public ProductExistsFilter(ProductService productService)
+        public ProductExistsFilter(ApplicationDbContext context)
         {
-            _productService = productService;
+            _context = context;
         }
 
         public void OnActionExecuting(ActionExecutingContext context)
@@ -18,7 +19,7 @@ namespace InternetShop.Filters
             if (context.ActionArguments.ContainsKey("id"))
             {
                 var id = (int)context.ActionArguments["id"]!;
-                var product = _productService.GetProductById(id);
+                var product = _context.Products.Find(id);
 
                 if (product == null)
                 {

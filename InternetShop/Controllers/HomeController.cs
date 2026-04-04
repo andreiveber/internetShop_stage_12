@@ -2,16 +2,20 @@
 using InternetShop.Models;
 using InternetShop.Services;
 using InternetShop.ViewModels;
+using InternetShop.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace InternetShop.Controllers
 {
     public class HomeController : Controller
     {
         private readonly ProductService _productService;
+        private readonly ApplicationDbContext _context;
 
-        public HomeController(ProductService productService)
+        public HomeController(ProductService productService, ApplicationDbContext context)
         {
             _productService = productService;
+            _context = context;
         }
 
         public IActionResult Index()
@@ -23,18 +27,18 @@ namespace InternetShop.Controllers
 
         [Route("catalog")]
         [Route("Home/Products")]
-        public IActionResult Products()
+        public async Task<IActionResult> Products()
         {
             ViewData["Title"] = "Товары";
-            var products = _productService.GetAllProducts();
+            var products = await _context.Products.ToListAsync();
             return View(products);
         }
 
         [Route("product/{id:int}")]
-        public IActionResult ProductDetails(int id)
+        public async Task<IActionResult> ProductDetails(int id)
         {
             ViewData["Title"] = $"Товар #{id}";
-            var product = _productService.GetProductById(id);
+            var product = await _context.Products.FindAsync(id);
 
             if (product == null)
             {

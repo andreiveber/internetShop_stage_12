@@ -61,4 +61,7 @@
     <advantage title="Реальная экономия - скидки до 80%" />
 </div>
 
-@await Component.InvokeAsync("SpecialOffer")
+<special-offer title="Специальное предложение!"
+               description="@Model.SpecialOffer, один из которых наушники Monster Beats!"
+               button-text="Перейти к покупкам"
+               button-url="/Home/Products" />

@@ -1,5 +1,7 @@
-using InternetShop.Services;
+using InternetShop.Data;
 using InternetShop.Filters;
+using InternetShop.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace InternetShop
 {
@@ -10,6 +12,8 @@ namespace InternetShop
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+               options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddSingleton<ProductService>();
             builder.Services.AddScoped<ProductExistsFilter>();
 
