@@ -1,0 +1,54 @@
+﻿@model InternetShop.Models.Category
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = Model.Name;
+}
+
+<style>
+    body {
+        background-image: url('@ViewBag.BackgroundImage');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+    }
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-primary">
+                <h2>@Model.Name</h2>
+                <p>@Model.Description</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @if (Model.Products != null && Model.Products.Any())
+        {
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://via.placeholder.com/300x200?text=" + product.Name : product.ImageUrl)"
+                             class="card-img-top" alt="@product.Name" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">@(product.Description.Length > 100 ? product.Description.Substring(0, 100) + "..." : product.Description)</p>
+                            <p class="card-text"><strong class="text-primary">@product.Price.ToString("C")</strong></p>
+                            <form action="/Cart/AddToCart" method="post">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-success">Добавить в корзину</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-info">В этой категории пока нет товаров</div>
+        }
+    </div>
+</div>

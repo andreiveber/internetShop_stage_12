@@ -1,18 +1,21 @@
 ﻿@model List<InternetShop.Models.Product>
 @{
     Layout = "_Layout";
+    var isAdmin = User.Identity.IsAuthenticated && User.IsInRole("Admin");
 }
 
 <div class="row mb-4">
     <div class="col-12">
         <div class="card">
             <div class="card-body bg-light">
-                <form method="get" action="/Home/Products" class="row g-3">
-                    <div class="col-md-8">
+                <form method="get" action="/Home/Products" class="row g-3" id="searchForm">
+                    <div class="col-md-8 position-relative">
                         <label for="search" class="form-label">Поиск по названию:</label>
                         <input type="text" class="form-control" id="search" name="search"
                                placeholder="Введите название товара..."
-                               value="@Context.Request.Query["search"]">
+                               value="@Context.Request.Query["search"]"
+                               autocomplete="off" />
+                        <div id="searchSuggestions" class="list-group position-absolute w-100" style="z-index: 1000; display: none;"></div>
                     </div>
                     <div class="col-md-4 d-flex align-items-end">
                         <button type="submit" class="btn btn-primary me-2">Найти</button>
@@ -46,34 +49,90 @@
                             <th scope="col">Название</th>
                             <th scope="col">Цена</th>
                             <th scope="col">Описание</th>
-                        </thead>
-                        <tbody>
-                            @foreach (var product in filteredProducts)
+                            @if (isAdmin)
                             {
-                                <tr>
-                                    <td>@product.Id</td>
-                                    <td><a href="/product/@product.Id" class="text-decoration-none"><strong>@product.Name</strong></a></td>
-                                    <td><price value="@product.Price" bold="true" color="primary" /></td>
-                                    <td>@product.Description</td>
-                                </tr>
+                                <th scope="col">Действия</th>
                             }
-                        </tbody>
-                    </table>
-                </div>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in filteredProducts)
+                        {
+                            <tr>
+                                <td>@product.Id</td>
+                                <td><a href="/product/@product.Id" class="text-decoration-none"><strong>@product.Name</strong></a></td>
+                                <td><price value="@product.Price" bold="true" color="primary" /></td>
+                                <td>@product.Description</td>
+                                @if (isAdmin)
+                                {
+                                    <td>
+                                        <a href="/Product/Edit/@product.Id" class="btn btn-sm btn-warning">Edit</a>
+                                        <form asp-controller="Product" asp-action="Delete" method="post" style="display:inline" onsubmit="return confirm('Удалить товар @product.Name?')">
+                                            <input type="hidden" name="id" value="@product.Id" />
+                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
 
-                <div class="alert alert-info">
-                    <strong>Всего товаров:</strong> @Model.Count
-                    @if (!string.IsNullOrEmpty(Context.Request.Query["search"]))
-                    {
-                        <span> | <strong>Найдено:</strong> @filteredProducts.Count</span>
-                    }
-                </div>
-            }
+            <div class="alert alert-info">
+                <strong>Всего товаров:</strong> @Model.Count
+                @if (!string.IsNullOrEmpty(Context.Request.Query["search"]))
+                {
+                    <span> | <strong>Найдено:</strong> @filteredProducts.Count</span>
+                }
+            </div>
+        }
         else
-            {
-                <div class="alert alert-danger">
-                    <strong>Товары не найдены.</strong> Попробуйте изменить параметры поиска.
-                </div>
-            }
-        </div>
+        {
+            <div class="alert alert-danger">
+                <strong>Товары не найдены.</strong> Попробуйте изменить параметры поиска.
+            </div>
+        }
     </div>
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById('search');
+        const suggestionsDiv = document.getElementById('searchSuggestions');
+        let debounceTimer;
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                clearTimeout(debounceTimer);
+                const query = this.value.trim();
+                
+                if (query.length < 2) {
+                    suggestionsDiv.style.display = 'none';
+                    return;
+                }
+                
+                debounceTimer = setTimeout(() => {
+                    fetch(`/Home/ProductSuggestions?term=${encodeURIComponent(query)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.length > 0) {
+                                suggestionsDiv.innerHTML = data.map(name =>
+                                    `<a href="/Home/Products?search=${encodeURIComponent(name)}" class="list-group-item list-group-item-action">${name}</a>`
+                                ).join('');
+                                suggestionsDiv.style.display = 'block';
+                            } else {
+                                suggestionsDiv.style.display = 'none';
+                            }
+                        });
+                }, 300);
+            });
+        }
+
+        document.addEventListener('click', function(e) {
+            if (searchInput && !searchInput.contains(e.target) && suggestionsDiv && !suggestionsDiv.contains(e.target)) {
+                suggestionsDiv.style.display = 'none';
+            }
+        });
+    </script>
+}

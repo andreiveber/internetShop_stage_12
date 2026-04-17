@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace InternetShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
     [Route("admin/[controller]")]
+    [Authorize(Roles = "Admin")]
     public class DashboardController : Controller
     {
         [Route("")]

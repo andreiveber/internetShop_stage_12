@@ -33,11 +33,10 @@
         }
         
         .navbar-custom {
-        background-color: #084298 !important;  
-        border-radius: 0.25rem;
-        padding: 0.5rem 1rem;
+            background-color: #084298 !important;  
+            border-radius: 0.25rem;
+            padding: 0.5rem 1rem;
         }
-
         
         .navbar-brand-custom {
             display: flex;
@@ -48,7 +47,7 @@
             margin-right: 1rem;
             opacity: 1;
         }
-
+        
         .navbar-brand-custom:hover {
             color: black;
             opacity: 1;
@@ -146,47 +145,47 @@
         .table td, .table th {
             color: black;
         }
-
-                .carousel {
+        
+        .carousel {
             max-width: 1200px;
             margin: 0 auto;
             position: relative;
         }
-
+        
         .carousel-inner {
             height: 400px;
         }
-
+        
         .carousel-item {
             height: 100%;
         }
-
+        
         .carousel-item img {
             width: 100%;
             height: 100%;
             object-fit: scale-down;  
             border-radius: 8px;
         }
-
+        
         @@media (max-width: 768px) {
             .carousel-inner {
                 height: 250px;
             }
         }
-
+        
         .carousel-control-prev,
         .carousel-control-next {
             width: 20%;
         }
-
+        
         .carousel-control-prev {
             left: 85px;
         }
-
+        
         .carousel-control-next {
             right: 85px;
         }
-
+        
         @@media (max-width: 768px) {
             .carousel-control-prev {
                 left: -15px;
@@ -195,7 +194,7 @@
                 right: -15px;
             }
         }
-
+        
         .carousel-control-prev-icon,
         .carousel-control-next-icon {
             background-color: #0d6efd;
@@ -206,14 +205,14 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.2);
             transition: all 0.3s ease;
         }
-
+        
         .carousel-control-prev-icon:hover,
         .carousel-control-next-icon:hover {
             background-color: #084298;
             transform: scale(1.1);  
             box-shadow: 0 4px 8px rgba(0,0,0,0.3);
         }
-
+        
         .carousel-indicators button {
             width: 12px;
             height: 12px;
@@ -224,24 +223,24 @@
             border: none;
             transition: all 0.3s ease;
         }
-
+        
         .carousel-indicators button.active {
             opacity: 1;
             background-color: #084298 !important;
             transform: scale(1.2);
         }
-
+        
         .dropdown-menu .dropdown-item:hover,
         .dropdown-menu .dropdown-item:focus {
             background-color: #cfe2ff !important;  
             color: #084298 !important;             
         }
-
+        
         .dropdown-menu .dropdown-divider {
             border-top-color: #084298;             
             opacity: 0.5;
         }
-
+        
         .dropdown-menu .dropdown-item:active {
             background-color: #084298 !important;
             color: white !important;
@@ -306,61 +305,93 @@
             border: 1px solid darkgray !important;
             color: red !important;
         }
-
-        .advantages-title{
+        
+        .advantages-title {
             color: white;
         }
     </style>
 </head>
 <body>
+    @Html.AntiForgeryToken()
     <div class="container-fluid px-5">
         <nav class="navbar navbar-expand-lg navbar-custom" aria-label="Навигация">
             <div class="container-fluid">
                 <a class="navbar-brand-custom" href="/">
-                    <img src="https://www.sotcomm.ru/wp-content/uploads/2021/08/logo_sotcomm_2-min.png" 
-                         alt="SOTCOMM" 
-                         width="300" 
-                         height="100"
-                         style="margin-right: 15px;">
-                    <span class="store-name">Специализированный игровой интернет-магазин SOTCOMM</span>
-                </a>
+    <img src="https://sotcomm.ru/wp-content/uploads/2025/09/sotcomm_logo_site-min.png" 
+         alt="Игровой магазин SotComm" 
+         style="max-width: 270px; margin-right: 15px;">
+    <span class="store-name">Специализированный игровой интернет-магазин SOTCOMM</span>
+</a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample" aria-controls="navbarsExample" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarsExample">
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" href="/">Главная</a>
-                        </li>
-                        
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Категории
-                            </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Игры для PS5</a></li>
-                                <li><a class="dropdown-item" href="#">Игры для Xbox</a></li>
-                                <li><a class="dropdown-item" href="#">Игровые консоли</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="#">Аксессуары</a></li>
-                            </ul>
-                        </li>
-                        
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Products" ? "active" : "")" href="/Home/Products">Товары</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")" href="/Home/Contact">Контакты</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/admin/dashboard">Админка</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="/Product/Create">Добавить товар</a>
-                        </li>
-                    </ul>
+                    @{
+                        var userId = Context.Session.GetInt32("UserId");
+                        var username = Context.Session.GetString("Username");
+                    }
+                    
+                   <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <li class="nav-item">
+        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" href="/">Главная</a>
+    </li>
+    
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Категории
+        </a>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/category/ps5-games">Игры для PS5</a></li>
+            <li><a class="dropdown-item" href="/category/xbox-games">Игры для Xbox</a></li>
+            <li><a class="dropdown-item" href="/category/consoles">Игровые консоли</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/category/accessories">Аксессуары</a></li>
+        </ul>
+    </li>
+    
+    <li class="nav-item">
+        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Products" ? "active" : "")" href="/Home/Products">Товары</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")" href="/Home/Contact">Контакты</a>
+    </li>
+    
+    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="/admin/dashboard">Админка</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Product/Create">Добавить товар</a>
+        </li>
+    }
+    
+    @if (userId != null)
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="/Cart">Корзина</a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                @username
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="/Account/Logout">Выйти</a></li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="/Account/Login">Вход</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Account/Register">Регистрация</a>
+        </li>
+    }
+</ul>
                 </div>
             </div>
         </nav>
@@ -390,5 +421,53 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     
     @await RenderSectionAsync("Scripts", required: false)
+    <script>
+    function showNotification(message, type = 'success') {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3`;
+        alertDiv.style.zIndex = '9999';
+        alertDiv.style.minWidth = '300px';
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        `;
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(() => {
+            alertDiv.classList.remove('show');
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    document.querySelectorAll('form[action="/Cart/AddToCart"]').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const formData = new FormData(this);
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || ''
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Товар успешно добавлен в корзину!', 'success');
+                } else {
+                    showNotification(data.message || '✗ Ошибка при добавлении товара', 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Ошибка при добавлении товара', 'danger');
+            });
+        });
+    });
+</script>
 </body>
 </html>

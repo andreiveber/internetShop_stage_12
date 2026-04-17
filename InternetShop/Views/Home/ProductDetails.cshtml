@@ -30,7 +30,19 @@
             <div class="card-body">
                 <h5 class="card-title">Действия</h5>
                 <a href="/Home/Products" class="btn btn-primary">Вернуться к товарам</a>
-                <a href="#" class="btn btn-success ms-2">Добавить в корзину</a>
+                
+                @if (Context.Session.GetInt32("UserId") != null)
+                {
+                    <form action="/Cart/AddToCart" method="post" style="display:inline">
+                        <input type="hidden" name="productId" value="@Model.Id" />
+                        <input type="hidden" name="quantity" value="1" />
+                        <button type="submit" class="btn btn-success ms-2">Добавить в корзину</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/Account/Login" class="btn btn-success ms-2">Войдите, чтобы добавить в корзину</a>
+                }
             </div>
         </div>
     </div>

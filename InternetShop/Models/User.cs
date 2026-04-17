@@ -30,5 +30,6 @@ namespace InternetShop.Models
 
         [Display(Name = "Активен")]
         public bool IsActive { get; set; } = true;
+        public Cart? Cart { get; set; }
     }
 }

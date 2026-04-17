@@ -21,5 +21,10 @@ namespace InternetShop.Models
         [StringLength(500, MinimumLength = 10, ErrorMessage = "Описание должно содержать от 10 до 500 символов")]
         [Display(Name = "Описание товара")]
         public string Description { get; set; } = string.Empty;
+
+        public int? CategoryId { get; set; }
+        public Category? Category { get; set; }
+
+        public string? ImageUrl { get; set; }
     }
 }

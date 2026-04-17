@@ -30,7 +30,9 @@ namespace InternetShop.Controllers
         public async Task<IActionResult> Products()
         {
             ViewData["Title"] = "Товары";
-            var products = await _context.Products.ToListAsync();
+            var products = await _context.Products.Include(p => p.Category).ToListAsync();
+            System.Diagnostics.Debug.WriteLine($"Загружено товаров: {products.Count}");
+
             return View(products);
         }
 
@@ -38,7 +40,9 @@ namespace InternetShop.Controllers
         public async Task<IActionResult> ProductDetails(int id)
         {
             ViewData["Title"] = $"Товар #{id}";
-            var product = await _context.Products.FindAsync(id);
+            var product = await _context.Products
+                .Include(p => p.Category)
+                .FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
             {
@@ -70,6 +74,22 @@ namespace InternetShop.Controllers
         {
             ViewData["Title"] = "Страница не найдена";
             return View("Error");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ProductSuggestions(string term)
+        {
+            if (string.IsNullOrEmpty(term) || term.Length < 2)
+                return Json(new List<string>());
+
+            var suggestions = await _context.Products
+                .Where(p => p.Name.Contains(term))
+                .Select(p => p.Name)
+                .Distinct()
+                .Take(10)
+                .ToListAsync();
+
+            return Json(suggestions);
         }
     }
 }
